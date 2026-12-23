@@ -1,0 +1,20 @@
+{
+  "name": "evalstack",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EvalStack - Technical Hiring, Simplified.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspace=@evalstack/shared && npm run build --workspace=@evalstack/api && npm run build --workspace=@evalstack/worker && npm run build --workspace=@evalstack/web",
+    "typecheck": "npm run build --workspace=@evalstack/shared && npm run typecheck --workspace=@evalstack/api && npm run typecheck --workspace=@evalstack/worker && npm run typecheck --workspace=@evalstack/web",
+    "dev:api": "npm run build --workspace=@evalstack/shared && npm run dev --workspace=@evalstack/api",
+    "dev:worker": "npm run build --workspace=@evalstack/shared && npm run dev --workspace=@evalstack/worker",
+    "dev:web": "npm run build --workspace=@evalstack/shared && npm run dev --workspace=@evalstack/web"
+  }
+}
